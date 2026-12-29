@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>අරුම පුදුම ඉස්කෝලෙ — 2019 ශිෂ්‍යත්ව පරිසරය ඔන්ලයින් ක්විස්</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #162033;
+      --muted: #5a677d;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --ok-bg: #dcfce7;
+      --ok-bd: #16a34a;
+      --bad-bg: #fee2e2;
+      --bad-bd: #dc2626;
+      --border: #dbe3f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Sinhala", "Nirmala UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .teacher {
+      font-size: 0.98rem;
+      opacity: 0.95;
+      margin-top: 2px;
+    }
+    .sub {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 0 2px 10px rgba(22, 32, 51, 0.04);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .input-group {
+      display: flex;
+      flex: 1 1 240px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    input[type="text"] {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .mode-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: transform 0.06s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-soft { background: #e8eefb; color: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--border); }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e);
+      transition: width 0.25s ease;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .q-num {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: grid;
+      gap: 8px;
+    }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.98rem;
+    }
+    .opt:hover { border-color: var(--primary); background: #f8faff; }
+    .opt input { transform: scale(1.2); accent-color: var(--primary); }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-bd); font-weight: 700; }
+    .opt.wrong { background: var(--bad-bg); border-color: var(--bad-bd); }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .result-box {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .score-big {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .hidden { display: none !important; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">අරුම පුදුම ඉස්කෝලෙ</div>
+      <div class="teacher">ශාන් දේශප්‍රිය &nbsp;|&nbsp; 0716975318</div>
+      <div class="sub">
+        5 ශ්‍රේණිය ශිෂ්‍යත්ව විභාගය – 2019 (II පත්‍රය) · පරිසරය ඔන්ලයින් ක්විස් (ප්‍රශ්න 30–59)
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="controls">
+        <div class="input-group">
+          <label for="studentName">ශිෂ්‍යයාගේ / ශිෂ්‍යාවගේ නම</label>
+          <input id="studentName" type="text" placeholder="උදා: කවිඳු පෙරේරා" />
+        </div>
+        <div class="mode-pills">
+          <button id="modeAll" class="btn-primary" type="button">සියලු ප්‍රශ්න එකවර</button>
+          <button id="modeOne" class="btn-soft" type="button">එකින් එක</button>
+        </div>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="meta-row">
+        <span id="answeredCount">පිළිතුරු සැපයූ ප්‍රශ්න: 0 / 30</span>
+        <span id="modeLabel">මාදිලිය: සියලු ප්‍රශ්න එකවර</span>
+      </div>
+    </section>
+
+    <main id="quizContainer"></main>
+
+    <div id="oneNav" class="nav-row hidden">
+      <button id="prevBtn" class="btn-outline" type="button">← පෙර ප්‍රශ්නය</button>
+      <button id="nextBtn" class="btn-primary" type="button">ඊළඟ ප්‍රශ්නය →</button>
+    </div>
+
+    <div class="actions">
+      <button id="submitBtn" class="btn-accent" type="button">පිළිතුරු පරීක්ෂා කරන්න (Submit)</button>
+      <button id="resetBtn" class="btn-outline" type="button">නැවත ආරම්භ කරන්න</button>
+    </div>
+
+    <section id="resultBox" class="result-box">
+      <div class="score-big" id="scoreText">0 / 30</div>
+      <div id="gradeBadge" class="badge"></div>
+      <p id="summaryText" style="margin-top:10px; color:var(--muted);"></p>
+      <div class="actions">
+        <button id="copyWaBtn" class="btn-primary" type="button">WhatsApp පණිවිඩය Copy කරන්න</button>
+        <button id="filterWrongBtn" class="btn-outline" type="button">වැරදුණු ප්‍රශ්න පමණක් පෙන්වන්න</button>
+        <button id="showAllBtn" class="btn-outline" type="button">සියලු ප්‍රශ්න පෙන්වන්න</button>
+      </div>
+    </section>
+
+    <footer>
+      අරුම පුදුම ඉස්කෝලෙ · ශාන් දේශප්‍රිය · 0716975318
+    </footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { n: 30, q: "බීජ මගින් පැළ ලබා ගත හැකි බෝගයකි.", opts: ["බතල", "වැටකොළු", "රාජ අල", "මඤ්ඤොක්කා"], ans: 1 },
+      { n: 31, q: "කුඹුරුවල සිටින හානිකර කෘමීන් ගොදුරු කර ගන්නා සතෙකි.", opts: ["බකමූණා", "ගොළුබෙල්ලා", "ගැඩවිලා", "සමනලයා"], ans: 0 },
+      { n: 32, q: "ශ්‍රී ලංකාවේ ඒකදේශික ශාකයකි.", opts: ["මා වේවැල්", "තේක්ක", "කොස්", "කොහොඹ"], ans: 0 },
+      { n: 33, q: "ශක්තිජනක කාණ්ඩයට අයත් වන ආහාරයකි.", opts: ["කිරි", "නිවිති", "බිත්තර", "කොස්"], ans: 3 },
+      { n: 34, q: "බිතු සිතුවම් සඳහා ප්‍රසිද්ධ ස්ථානයකි.", opts: ["ඉසුරුමුණිය", "සීගිරිය", "යාපහුව", "ගාලු කොටුව"], ans: 1 },
+      { n: 35, q: "ගෙමැස්සා මගින් රෝග බීජ ශරීරගත වීමෙන් වැළඳෙන රෝගයකි.", opts: ["පාචනය", "මහාමාරිය", "බරවා", "චිකුන්ගුන්යා"], ans: 0 },
+      { n: 36, q: "ක්ෂීරපායි කාණ්ඩයට අයත් වන සතුන් පමණක් ඇතුළත් පිළිතුර කුමක් ද?", opts: ["කිරලා, මොනරා, ගවයා", "කිඹුලා, හිවලා, අලියා", "ඉබ්බා, කොටියා, වලහා", "ගවයා, හිවලා, දිවියා"], ans: 3 },
+      { n: 37, q: "දියලුම සහ කිරිගල්පොත්ත යනු ශ්‍රී ලංකාවේ පිහිටි", opts: ["ගංගාවක් සහ වනාන්තරයකි.", "දිය ඇල්ලක් සහ කන්දකි.", "වැවක් සහ කන්දකි.", "දිය ඇල්ලක් සහ ගංගාවකි."], ans: 1 },
+      { n: 38, q: "ශ්‍රී ලංකාව දූපතක් ලෙස හඳුන්වනු ලබන්නේ,", opts: ["කුඩා රටක් බැවිනි.", "ඉන්දියාවට ආසන්න ව පිහිටි බැවිනි.", "ජලයෙන් වට වී ඇති බැවිනි.", "ගංගා ජලය මුහුදට ගලා යන බැවිනි."], ans: 2 },
+      { n: 39, q: "“දිය නෑමට අනාරක්ෂිතයි” ලෙස වැවක් අසල දැන්වීමක් ප්‍රදර්ශනය කිරීමට අදාළ නොවන කරුණක් වන්නේ කුමක් ද?", opts: ["ජලය බීමට ගැනීම", "ගැඹුරු ස්ථානයක් වීම", "කිඹුලන් සිටීම", "මඩ සහිත වීම"], ans: 0 },
+      { n: 40, q: "ඇම්බැක්කේ දේවාලය ප්‍රසිද්ධ වී ඇත්තේ,", opts: ["ප්‍රතිමා නිසා ය.", "ගල් කැටයම් නිසා ය.", "බිතු සිතුවම් නිසා ය.", "ලී කැටයම් නිසා ය."], ans: 3 },
+      { n: 41, q: "අයිස් කැටයක් ජලයට දැමූ විට සිදු නොවන්නේ කුමක් ද?", opts: ["අයිස් කැටය ජලයේ දිය වීමයි.", "අයිස් කැටය ජලයේ පාවීමයි.", "ජලයෙහි වර්ණය වෙනස් වීමයි.", "ජලය සීතල වීමයි."], ans: 2 },
+      { n: 42, q: "කොන්ඩිස් කුඩු ජලයට එකතු කළ විට ලැබෙන දියරයේ පාට කුමක් ද?", opts: ["රතු", "කහ", "දම්", "කොළ"], ans: 2 },
+      { n: 43, q: "ශාකයක ප්‍රධාන වශයෙන් ආහාර නිෂ්පාදනය කරනු ලබන්නේ පහත සඳහන් කුමන කොටස තුළ ද?", opts: ["මල්", "ගෙඩි", "මුල්", "පත්‍ර"], ans: 3 },
+      { n: 44, q: "වේළීමෙන් හා වැලි යට තැබීමෙන් කල් තබා ගත හැකි ආහාරයක් වන්නේ", opts: ["දෙහි ය.", "බිලිං ය.", "සියඹලා ය.", "ගොරකා ය."], ans: 0 },
+      { n: 45, q: "ක්ෂීරපායි සත්ත්වයකු හඳුනාගත හැකි ලක්ෂණයක් වන්නේ,", opts: ["ශාක ද්‍රව්‍ය පමණක් ආහාරයට ගැනීමයි.", "මව්කිරිවලින් පැටවුන් පෝෂණය කිරීමයි.", "බිත්තරවලින් පැටවුන් බිහි වීමයි.", "ගොඩබිම පමණක් දක්නට ලැබීමයි."], ans: 1 },
+      { n: 46, q: "විල්බැරෝවෙන් සහ ගිරයෙන් ඉටු කර ගන්නා කාර්යයන් වන්නේ පිළිවෙළින්", opts: ["බරක් රැගෙන යාම හා බෝතල් මූඩි ඉවත් කිරීමයි.", "ඇණ ගැලවීම හා බෝතල් මූඩි ඉවත් කිරීමයි.", "ද්‍රව්‍ය කැබලි කිරීම හා ඇණ ගැලවීමයි.", "බරක් රැගෙන යාම හා ද්‍රව්‍ය කැබලි කිරීමයි."], ans: 3 },
+      { n: 47, q: "ඉරිතැළුණු වීදුරු කෝප්පයක සංකේතයෙන් ඇසුරුමක් පිළිබඳව කියවෙන පණිවිඩය කුමක් ද?", opts: ["ප්‍රවේශමෙන් අල්ලන්න.", "බිඳෙන සුළුයි.", "උඩකින් තබන්න.", "කැඩී ඇත."], ans: 1 },
+      { n: 48, q: "වගා ආරක්ෂා වීම සඳහා සිදුවන ස්වාභාවික ක්‍රියාවක් වන්නේ කුමක් ද?", opts: ["බෝග වගාව වටා ඉනි වැටක් බැඳීම", "පිටි මකුණන් සඳහා සබන් වතුර යෙදීම", "ඇටිකුකුළන් විසින් ගොළුබෙල්ලන් ආහාරයට ගැනීම", "කොහොඹ ඇට තලා සාදාගත් දියර ඉසීම"], ans: 2 },
+      { n: 49, q: "රාජ්‍ය ලාංඡනයේ ඇති සංකේතවලට අයත් නොවන්නේ", opts: ["ධර්මචක්‍රය ය.", "පුන් කලස ය.", "පලා පෙති ය.", "පොල් මල් ය."], ans: 3 },
+      { n: 50, q: "ශාකයක තිබෙන පත්‍ර යොදා ගනිමින් කූඩු සාදා ගන්නා සතෙකි.", opts: ["ලේනා", "දිමියා", "කපුටා", "වඩු කුරුල්ලා"], ans: 1 },
+      { n: 51, q: "කුස්සියේ භාවිත නොකරන උපකරණයකි.", opts: ["පිහිය", "හිරමණය", "කපුටා", "වංගෙඩිය"], ans: 2 },
+      { n: 52, q: "සවන්දීමෙන් පමණක් තොරතුරු ලබා ගත හැකි සන්නිවේදන මාධ්‍ය දෙකක් වන්නේ", opts: ["රූපවාහිනිය සහ පුවත්පතයි.", "ගුවන් විදුලිය සහ ශබ්දවාහිනියයි.", "පුවත්පත් සහ ශබ්දවාහිනියයි.", "ගුවන් විදුලිය සහ රූපවාහිනියයි."], ans: 1 },
+      { n: 53, q: "ඉස්කුරුප්පු නියන (Screwdriver) නම් උපකරණය භාවිත කිරීම වඩාත් සුදුසු වන්නේ", opts: ["යකඩ ඇණයක් ගැසීමට ය.", "ඉස්කුරුප්පු ඇණයක් ගැලවීමට ය.", "තහඩුවක් කපා ගැනීමට ය.", "තහඩුවක් සිදුරු කිරීමට ය."], ans: 1 },
+      { n: 54, q: "ශාකවලින් ලබා ගන්නා ආහාරය කුමක් ද?", opts: ["බටර්", "සෝයා කිරි", "යෝගට්", "මුදවපු කිරි"], ans: 1 },
+      { n: 55, q: "පන්ති කාමරය තුළ කණ්ඩායම් වැඩ කිරීමේදී සිසුවකු තුළ තිබිය යුතු යහපත් ගුණාංගයක් වන්නේ", opts: ["අවසානය තෙක් කාර්යයෙහි නිරත වීම ය.", "අන් අයට පෙර තම කාර්යය නිම කිරීම ය.", "තමන්ගේ අදහස්වලට අනුව පමණක් කාර්යය කිරීම ය.", "තම කාර්යය කෙරෙහි පමණක් අවධානය යොමු කිරීම ය."], ans: 0 },
+      { n: 56, q: "රෙදි කැබැල්ලක දාරය වටා සමාන දුරකින් සිරස් මැහුම් යොදා ඉහළ දාරය දිගේ තිරස්ව යා කරමින් මසන ලද මැස්ම කුමක් ද?", opts: ["නැටි මැස්ම", "දම්වැල් මැස්ම", "බ්ලැන්කට් මැස්ම", "පිස්මේන්තු මැස්ම"], ans: 2 },
+      { n: 57, q: "ශ්‍රී ලංකාවේ ජන ක්‍රීඩාවක් වන්නේ පහත සඳහන් කුමන ක්‍රීඩාව ද?", opts: ["අත් පන්දු", "කැරම්", "චක්කුඩු", "දැල් පන්දු"], ans: 2 },
+      { n: 58, q: "පසේ ඇති ද්‍රව්‍ය නිරීක්ෂණය සඳහා වඩාත් උචිත උපකරණය කුමක් ද?", opts: ["සිදුරු කැමරාව", "මාලිමාව", "අත් කාචය", "දුර දක්නය"], ans: 2 },
+      { n: 59, q: "ගෙවතු වගාවේදී භාවිත කරනු ලබන උපකරණය කුමක් ද?", opts: ["මේසන් හැන්ද", "අත් කියත", "මුල්ලුව", "නිය මිටිය"], ans: 2 }
+    ];
+
+    const state = {
+      answers: {},
+      mode: "all",
+      currentIdx: 0,
+      submitted: false,
+      filterWrong: false,
+      lastSummary: ""
+    };
+
+    const quizContainer = document.getElementById("quizContainer");
+    const oneNav = document.getElementById("oneNav");
+    const progressFill = document.getElementById("progressFill");
+    const answeredCount = document.getElementById("answeredCount");
+    const modeLabel = document.getElementById("modeLabel");
+    const resultBox = document.getElementById("resultBox");
+
+    function updateProgress() {
+      const count = Object.keys(state.answers).length;
+      answeredCount.textContent = `පිළිතුරු සැපයූ ප්‍රශ්න: ${count} / ${QUESTIONS.length}`;
+      progressFill.style.width = `${(count / QUESTIONS.length) * 100}%`;
+    }
+
+    function render() {
+      updateProgress();
+      quizContainer.innerHTML = "";
+      modeLabel.textContent = `මාදිලිය: ${state.mode === "all" ? "සියලු ප්‍රශ්න එකවර" : "එකින් එක"}`;
+
+      const list = state.mode === "one" ? [QUESTIONS[state.currentIdx]] : QUESTIONS;
+      oneNav.classList.toggle("hidden", state.mode !== "one");
+
+      list.forEach((item) => {
+        const picked = state.answers[item.n];
+        const isWrong = state.submitted && picked !== item.ans;
+        if (state.submitted && state.filterWrong && !isWrong) return;
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.innerHTML = `<div class="q-num">ප්‍රශ්නය ${item.n}</div><div class="q-text">${item.q}</div>`;
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "opts";
+
+        item.opts.forEach((optText, idx) => {
+          const lbl = document.createElement("label");
+          lbl.className = "opt";
+          if (state.submitted) {
+            if (idx === item.ans) lbl.classList.add("correct");
+            else if (picked === idx && idx !== item.ans) lbl.classList.add("wrong");
+          }
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q_${item.n}`;
+          radio.checked = picked === idx;
+          radio.disabled = state.submitted;
+          radio.addEventListener("change", () => {
+            state.answers[item.n] = idx;
+            updateProgress();
+          });
+
+          const span = document.createElement("span");
+          span.textContent = `(${idx + 1}) ${optText}`;
+
+          lbl.appendChild(radio);
+          lbl.appendChild(span);
+          optsDiv.appendChild(lbl);
+        });
+
+        card.appendChild(optsDiv);
+        quizContainer.appendChild(card);
+      });
+
+      if (state.mode === "one") {
+        document.getElementById("prevBtn").disabled = state.currentIdx === 0;
+        document.getElementById("nextBtn").disabled = state.currentIdx === QUESTIONS.length - 1;
+      }
+    }
+
+    document.getElementById("modeAll").addEventListener("click", () => {
+      state.mode = "all";
+      document.getElementById("modeAll").className = "btn-primary";
+      document.getElementById("modeOne").className = "btn-soft";
+      render();
+    });
+
+    document.getElementById("modeOne").addEventListener("click", () => {
+      state.mode = "one";
+      document.getElementById("modeOne").className = "btn-primary";
+      document.getElementById("modeAll").className = "btn-soft";
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.currentIdx > 0) { state.currentIdx--; render(); window.scrollTo({ top: 120, behavior: "smooth" }); }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (state.currentIdx < QUESTIONS.length - 1) { state.currentIdx++; render(); window.scrollTo({ top: 120, behavior: "smooth" }); }
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      state.submitted = true;
+      state.filterWrong = false;
+      state.mode = "all";
+      document.getElementById("modeAll").className = "btn-primary";
+      document.getElementById("modeOne").className = "btn-soft";
+
+      let correct = 0;
+      QUESTIONS.forEach((q) => { if (state.answers[q.n] === q.ans) correct++; });
+
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      const name = (document.getElementById("studentName").value || "ශිෂ්‍යයා/ශිෂ්‍යාව").trim();
+      const grade = pct >= 80 ? "සුපිරි! (A)" : pct >= 60 ? "හොඳයි! (B)" : pct >= 40 ? "තව ටිකක් උත්සාහ කරන්න (C)" : "නැවත පාඩම් කරන්න";
+
+      document.getElementById("scoreText").textContent = `${correct} / ${QUESTIONS.length} (${pct}%)`;
+      document.getElementById("gradeBadge").textContent = grade;
+      document.getElementById("summaryText").textContent = `${name} — 2019 පරිසරය ක්විස් ප්‍රතිඵලය. නිවැරදි පිළිතුරු කොළ පාටින්ද, වැරදි පිළිතුරු රතු පාටින්ද පෙන්වයි.`;
+
+      state.lastSummary =
+        `📚 අරුම පුදුම ඉස්කෝලෙ
+` +
+        `2019 ශිෂ්‍යත්ව පරිසරය ක්විස් (30–59)
+` +
+        `👤 නම: ${name}
+` +
+        `🏆 ලකුණු: ${correct}/${QUESTIONS.length} (${pct}%)
+` +
+        `👨‍🏫 ශාන් දේශප්‍රිය | 0716975318`;
+
+      resultBox.style.display = "block";
+      render();
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("copyWaBtn").addEventListener("click", async () => {
+      if (!state.lastSummary) return;
+      try {
+        await navigator.clipboard.writeText(state.lastSummary);
+        alert("WhatsApp පණිවිඩය copy වුණා!");
+      } catch {
+        prompt("මෙම පණිවිඩය copy කරන්න:", state.lastSummary);
+      }
+    });
+
+    document.getElementById("filterWrongBtn").addEventListener("click", () => {
+      state.filterWrong = true;
+      render();
+    });
+
+    document.getElementById("showAllBtn").addEventListener("click", () => {
+      state.filterWrong = false;
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.submitted = false;
+      state.filterWrong = false;
+      state.currentIdx = 0;
+      state.lastSummary = "";
+      resultBox.style.display = "none";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>nd(x=>x.id===id),q=quizzes.find(x=>x.id===a.quizId);if(!q)return alert('අදාළ Quiz එක හමු නොවීය.');tab('student');showScore(a,q)};
+$('searchResults').oninput=renderResults;
+
+$('exportCsv').onclick=()=>{const lines=[['Student','Quiz','Score','Total','Percent','Submitted','Duplicate'],...attempts.map(a=>[a.name,a.quizTitle,a.score??'',a.total??'',a.percent??'',a.submittedAt??'',a.duplicateFlag?'YES':'NO'])];const csv='\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download('quiz-results.csv',csv,'text/csv;charset=utf-8')};
+function download(name,data,type){const b=new Blob([data],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('backupBtn').onclick=()=>download('aruma-puduma-backup.json',JSON.stringify({quizzes,attempts,backupAt:new Date().toISOString()},null,2),'application/json');
+
+$('saveGeminiKey').onclick=()=>{geminiKey=$('geminiKey').value.trim();localStorage.setItem(KEYS.gemini,geminiKey);alert('Gemini API Key සුරැකුණා.');};
+$('saveFirebase').onclick=async()=>{try{const cfg=JSON.parse($('firebaseConfig').value);localStorage.setItem(KEYS.cfg,JSON.stringify(cfg));await connectFirebase(cfg)}catch(e){$('cloudStatus').textContent='Config දෝෂය: '+e.message}};
+$('disconnectFirebase').onclick=()=>{db=null;$('cloudStatus').textContent='Demo / Local mode ක්‍රියාත්මකයි.'};
+
+async function connectFirebase(cfg){
+  if(!window.firebase){await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js')}
+  fbApp=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);
+  db=firebase.firestore();
+  const [qs,as]=await Promise.all([db.collection('quizzes').get(),db.collection('attempts').get()]);
+  const qmap=new Map([...quizzes,...qs.docs.map(d=>d.data())].map(q=>[q.id,q]));
+  const amap=new Map([...attempts,...as.docs.map(d=>d.data())].map(a=>[a.id,a]));
+  quizzes=[...qmap.values()];attempts=[...amap.values()];save();
+  $('cloudStatus').textContent='Firebase Firestore සම්බන්ධයි.';
+}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+
+const storedCfg=localStorage.getItem(KEYS.cfg);if(storedCfg)$('firebaseConfig').value=storedCfg;
+if(geminiKey)$('geminiKey').value=geminiKey;
+function openSharedQuiz(){const m=location.hash.match(/quiz=([^&]+)/);if(m){const q=quizzes.find(x=>x.id===m[1]);if(q){tab('student');$('studentQuiz').value=q.id;}}}
+renderAll();openSharedQuiz();
+</script></body></html>
